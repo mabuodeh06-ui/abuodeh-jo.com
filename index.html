@@ -63,9 +63,9 @@ html[dir=ltr] .ticker .track{animation-name:tickl}
 <div class="ticker" id="ticker" aria-label="آخر الأخبار"><div class="wrap"><span class="lbl" data-en="Latest news">آخر الأخبار</span><div class="vp"><div class="track" id="tickTrack"></div></div></div></div>
 <script>
 {
-const q='"ضريبة الدخل والمبيعات" OR "الضمان الاجتماعي" OR "نظام الفوترة الوطني" OR "ضريبة المبيعات" when:14d';
+const q='(ضريبة OR الضمان OR الفوترة OR المبيعات OR الجمارك) (site:petra.gov.jo OR site:ammonnews.net OR site:almamlakatv.com OR site:alghad.com OR site:alrai.com OR site:royanews.tv) when:14d';
 const rss='https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=ar&gl=JO&ceid=JO:ar';
-const keep=/ضريب|ضمان|فوتر|مبيعات|جمارك|الأردن|الاردن/;
+const keep=/ضريب|ضمان|فوتر|مبيعات|جمارك|رواتب|تقاعد|الموازنة/;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss)).then(r=>r.json()).then(d=>{
   const items=(d.items||[]).filter(i=>keep.test(i.title)).slice(0,10);
