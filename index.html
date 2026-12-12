@@ -39,6 +39,7 @@ nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
       <a href="#services" data-en="Services">الخدمات</a>
       <a href="#tools" data-en="Free tools">أدوات مجانية</a>
       <a href="#about" data-en="About">نبذة</a>
+      <a href="#consult" data-en="Consultation">استشارة</a>
       <a href="#contact" data-en="Contact">تواصل</a>
       <button class="lang" id="lang" type="button">English</button>
     </nav>
@@ -265,6 +266,139 @@ function tax(){
 ['tInc','tPer','tExp','tDep','tSS'].forEach(k=>$(k).addEventListener('input',tax));
 const both=()=>{loan();tax()};both();
 new MutationObserver(both).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}
+</script>
+
+<style>
+.cal{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.cal li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.cal .when{font-size:13px;font-weight:600;color:var(--gold)}
+.cal b{font-size:16px}.cal small{color:var(--soft);font-size:14px}
+.cal .next{font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.cal .next span{direction:ltr;unicode-bidi:plaintext;font-weight:600}
+.consult .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.consult textarea{width:100%;font:inherit;font-size:16px;min-height:120px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.consult form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:12px}
+.consult .acts{display:flex;flex-wrap:wrap;gap:10px}
+.consult button{font:inherit;cursor:pointer;border:0}
+.consult .err{color:#B42318;font-size:14px;min-height:1em;margin:0}
+@media(max-width:820px){.consult .box{grid-template-columns:1fr}}
+.wa-fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#F7F4EE;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(28,42,67,.35);text-decoration:none;border:2px solid var(--gold)}
+.wa-fab svg{width:26px;height:26px}
+.wa-fab:hover{transform:translateY(-2px)}
+</style>
+<section class="band tools" id="tools2" style="padding-top:0">
+  <div class="wrap">
+    <div class="calcs">
+      <div class="calc" id="eosCalc">
+        <h3 data-en="End-of-service gratuity">حاسبة مكافأة نهاية الخدمة</h3>
+        <p class="sub" data-en="Jordanian Labour Law, Article 32.">وفق المادة (32) من قانون العمل الأردني.</p>
+        <div class="fields">
+          <div class="f"><label for="eFrom" data-en="Start date">تاريخ بداية العمل</label><input id="eFrom" type="date" value="2020-01-01"></div>
+          <div class="f"><label for="eTo" data-en="End date">تاريخ انتهاء العمل</label><input id="eTo" type="date"></div>
+          <div class="f"><label for="eWage" data-en="Last monthly wage (JOD)">آخر أجر شهري (دينار)</label><input id="eWage" type="number" inputmode="decimal" min="0" value="600"></div>
+          <div class="f"><label class="chk"><input id="eSS" type="checkbox"><span data-en="Covered by social security">مشمول بالضمان الاجتماعي</span></label></div>
+        </div>
+        <div class="res" id="eosRes"></div>
+        <p class="note" data-en="One month's wage per year of actual service, pro-rata for part years, for workers NOT covered by social security. Covered workers receive their rights from the SSC instead.">أجر شهر عن كل سنة خدمة فعلية، وكسور السنة بنسبتها، للعامل غير المشمول بالضمان. العامل المشمول يحصل على حقوقه من مؤسسة الضمان بدلاً من المكافأة.</p>
+      </div>
+
+      <div class="calc" id="sscCalc">
+        <h3 data-en="Social security contributions">حاسبة اشتراكات الضمان الاجتماعي</h3>
+        <p class="sub" data-en="Employee 7.5% + employer 14.25% = 21.75% (2026).">حصة العامل 7.5% + صاحب العمل 14.25% = 21.75% (2026).</p>
+        <div class="fields">
+          <div class="f"><label for="sWage" data-en="Monthly wage (JOD)">الأجر الشهري (دينار)</label><input id="sWage" type="number" inputmode="decimal" min="0" value="800"></div>
+          <div class="f"><label for="sN" data-en="Number of employees">عدد الموظفين بنفس الأجر</label><input id="sN" type="number" inputmode="numeric" min="1" value="1"></div>
+          <div class="f"><label class="chk"><input id="sHz" type="checkbox"><span data-en="Hazardous occupation (+1% employer)">مهنة خطرة (+1% على صاحب العمل)</span></label></div>
+        </div>
+        <div class="res" id="sscRes"></div>
+        <p class="note" data-en="Contributions are calculated on wages up to the 2026 ceiling of 3,733 JOD per month.">تُحتسب الاشتراكات على الأجر حتى السقف الأعلى لعام 2026 وهو 3,733 دينار شهرياً.</p>
+      </div>
+    </div>
+
+    <h3 class="subh" data-en="Tax &amp; social security calendar">تقويم المواعيد الضريبية والضمان</h3>
+    <ul class="cal" id="calList">
+      <li><span class="when" data-en="Monthly · by the 15th">شهرياً · حتى يوم 15</span><b data-en="Social security contributions">توريد اشتراكات الضمان الاجتماعي</b><small data-en="For the previous month's wages.">عن رواتب الشهر السابق.</small><div class="next" data-k="ssc"></div></li>
+      <li><span class="when" data-en="Monthly · within 30 days">شهرياً · خلال 30 يوماً</span><b data-en="Salary tax withholdings">توريد اقتطاعات ضريبة الرواتب والأجور</b><small data-en="After the end of each month.">بعد نهاية كل شهر.</small><div class="next" data-k="wht"></div></li>
+      <li><span class="when" data-en="Every two months · within 30 days">كل شهرين · خلال 30 يوماً</span><b data-en="General sales tax return">إقرار الضريبة العامة على المبيعات</b><small data-en="After the end of each two-month period.">بعد نهاية كل فترة ضريبية (شهرين).</small><div class="next" data-k="gst"></div></li>
+      <li><span class="when" data-en="Yearly · 30 April">سنوياً · 30 نيسان</span><b data-en="Annual income tax return">إقرار ضريبة الدخل السنوي</b><small data-en="Late filing: 100–500 JOD; late payment: 0.4% of tax per week.">غرامة عدم التقديم 100–500 دينار، وتأخير الدفع 4 بالألف أسبوعياً.</small><div class="next" data-k="pit"></div></li>
+    </ul>
+    <p class="note" data-en="General guide; if a deadline falls on a holiday, check the official announcement.">دليل عام؛ إذا صادف الموعد عطلة رسمية فراجع إعلان الجهة الرسمية.</p>
+  </div>
+</section>
+
+<section class="band consult" id="consult" style="padding-top:24px">
+  <div class="wrap box">
+    <div>
+      <h2 data-en="Request a consultation">اطلب استشارة</h2>
+      <div class="rule" style="margin:10px 0 20px"></div>
+      <p class="lead" data-en="Tell me briefly what you need. Your request opens in WhatsApp or your email app, ready to send.">اكتب طلبك باختصار، وبيفتح جاهز للإرسال على واتساب أو بالبريد الإلكتروني.</p>
+    </div>
+    <form id="cForm" novalidate>
+      <div class="f"><label for="cName" data-en="Name">الاسم</label><input id="cName" autocomplete="name"></div>
+      <div class="f"><label for="cPhone" data-en="Phone">رقم الهاتف</label><input id="cPhone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      <div class="f"><label for="cType" data-en="Subject">الموضوع</label>
+        <select id="cType">
+          <option data-en="Tax advice">استشارة ضريبية</option>
+          <option data-en="Court expert report">خبرة محاسبية أمام المحاكم</option>
+          <option data-en="Insolvency">الإعسار</option>
+          <option data-en="Bookkeeping &amp; financial statements">محاسبة وقوائم مالية</option>
+          <option data-en="Tourism &amp; travel sector">قطاع السياحة والسفر</option>
+          <option data-en="Other">أخرى</option>
+        </select></div>
+      <div class="f"><label for="cMsg" data-en="Message">الرسالة</label><textarea id="cMsg"></textarea></div>
+      <p class="err" id="cErr" role="alert"></p>
+      <div class="acts">
+        <button type="button" class="btn solid" id="cWa" data-en="Send via WhatsApp">أرسل عبر واتساب</button>
+        <button type="button" class="btn ghost" id="cMail" data-en="Send by email">أرسل بالبريد</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<a class="wa-fab" href="https://wa.me/962790700834" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/></svg></a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const isEn=()=>document.documentElement.lang==='en';
+const fmt=n=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const box=(l,v,main)=>`<div class="${main?'main':''}"><small>${l}</small><b>${v}</b></div>`;
+const today=new Date(); $('eTo').value=today.toISOString().slice(0,10);
+function eos(){
+  const pd=v=>{const q=(v||'').split('-').map(Number);return q.length===3?new Date(q[0],q[1]-1,q[2]):new Date(NaN)}; const a=pd($('eFrom').value), b=pd($('eTo').value), w=+$('eWage').value||0, e=isEn();
+  let yrs=0; if(!(isNaN(a)||isNaN(b)||b<=a)){let k=0;while(new Date(a.getFullYear()+k+1,a.getMonth(),a.getDate())<=b)k++;const s=new Date(a.getFullYear()+k,a.getMonth(),a.getDate());yrs=k+(b-s)/86400000/365}
+  const amt=$('eSS').checked?0:yrs*w;
+  $('eosRes').innerHTML=box(e?'Gratuity':'المكافأة المستحقة',fmt(amt),1)+box(e?'Years of service':'سنوات الخدمة',yrs.toFixed(2))+($('eSS').checked?box(e?'Note':'ملاحظة',e?'Paid via SSC':'عبر الضمان'):'');
+}
+function ssc(){
+  const w=Math.min(+$('sWage').value||0,3733), n=Math.max(1,Math.round(+$('sN').value||1)), er=0.1425+($('sHz').checked?0.01:0), e=isEn();
+  const emp=w*0.075*n, boss=w*er*n;
+  $('sscRes').innerHTML=box(e?'Total monthly':'الإجمالي الشهري',fmt(emp+boss),1)+box(e?'Employee share':'حصة العامل',fmt(emp))+box(e?'Employer share':'حصة صاحب العمل',fmt(boss))+box(e?'Total yearly':'الإجمالي السنوي',fmt((emp+boss)*12));
+}
+function cal(){
+  const e=isEn(), d=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  const f=x=>x.toLocaleDateString(e?'en-GB':'ar-JO-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  const add=(x,n)=>{const y=new Date(x);y.setDate(y.getDate()+n);return y};
+  let s=new Date(d.getFullYear(),d.getMonth(),15); if(s<d)s=new Date(d.getFullYear(),d.getMonth()+1,15);
+  let w=add(new Date(d.getFullYear(),d.getMonth(),0),30); if(w<d)w=add(new Date(d.getFullYear(),d.getMonth()+1,0),30);
+  let g=null; for(let m=d.getMonth()-2;!g;m++){const end=new Date(d.getFullYear(),m+1,0); if((end.getMonth()+1)%2===0){const due=add(end,30); if(due>=d)g=due}}
+  let p=new Date(d.getFullYear(),3,30); if(p<d)p=new Date(d.getFullYear()+1,3,30);
+  const map={ssc:s,wht:w,gst:g,pit:p}, lbl=e?'Next: ':'الموعد القادم: ';
+  document.querySelectorAll('#calList .next').forEach(el=>{el.innerHTML=lbl+'<span>'+f(map[el.dataset.k])+'</span>'});
+}
+['eFrom','eTo','eWage','eSS'].forEach(k=>$(k).addEventListener('input',eos));
+['sWage','sN','sHz'].forEach(k=>$(k).addEventListener('input',ssc));
+const all=()=>{eos();ssc();cal()};all();
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function msg(){
+  const n=$('cName').value.trim(), p=$('cPhone').value.trim(), m=$('cMsg').value.trim(), t=$('cType').selectedOptions[0].textContent;
+  if(!n||!m){$('cErr').textContent=isEn()?'Please add your name and message.':'يرجى كتابة الاسم والرسالة.';return null}
+  $('cErr').textContent='';
+  return (isEn()?`Consultation request\nName: ${n}\nPhone: ${p}\nSubject: ${t}\n\n${m}`:`طلب استشارة\nالاسم: ${n}\nالهاتف: ${p}\nالموضوع: ${t}\n\n${m}`);
+}
+$('cWa').addEventListener('click',()=>{const m=msg(); if(m)window.open('https://wa.me/962790700834?text='+encodeURIComponent(m),'_blank','noopener')});
+$('cMail').addEventListener('click',()=>{const m=msg(); if(m)location.href='mailto:info@abuodeh-jo.com?subject='+encodeURIComponent((isEn()?'Consultation request – ':'طلب استشارة – ')+$('cType').selectedOptions[0].textContent)+'&body='+encodeURIComponent(m)});
 }
 </script>
 
