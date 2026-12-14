@@ -212,11 +212,10 @@ html[lang=en] .hero h1{font-family:'Cormorant Garamond',serif;font-weight:600}
           <div class="f"><label for="tPer" data-en="Period">الفترة</label>
             <select id="tPer"><option value="m" data-en="Monthly">شهري</option><option value="y" data-en="Annual">سنوي</option></select></div>
           <div class="f"><label for="tExp" data-en="Documented expenses / year (max 5,000)">نفقات موثقة سنوياً (حد أعلى 5,000)</label><input id="tExp" type="number" inputmode="decimal" min="0" value="0"></div>
-          <div class="f"><label class="chk"><input id="tDep" type="checkbox"><span data-en="Has dependants (+9,000)">لدي معالون (+9,000)</span></label>
-            <label class="chk"><input id="tSS" type="checkbox" checked><span data-en="Deduct social security (7.5%)">خصم الضمان الاجتماعي (7.5%)</span></label></div>
+          <div class="f"><label class="chk"><input id="tDep" type="checkbox"><span data-en="Has dependants (+9,000)">لدي معالون (+9,000)</span></label></div>
         </div>
         <div class="res" id="taxRes"></div>
-        <p class="note" data-en="Indicative. Brackets 5%–30%; personal exemption 9,000; total exemptions capped at 23,000; social security on wages up to 3,733 JOD/month (2026). Documented expenses: 1,000 each for taxpayer and spouse, 1,000 per child up to 3,000.">النتيجة تقديرية. الشرائح من 5% حتى 30%؛ إعفاء شخصي 9,000؛ سقف مجموع الإعفاءات 23,000؛ الضمان على الأجر حتى 3,733 دينار شهرياً (2026). النفقات الموثقة: 1,000 للمكلف و1,000 للزوج/ة و1,000 لكل ابن حتى 3,000.</p>
+        <p class="note" data-en="Indicative. Brackets 5%–30%; personal exemption 9,000; total exemptions capped at 23,000. Documented expenses: 1,000 each for taxpayer and spouse, 1,000 per child up to 3,000.">النتيجة تقديرية. الشرائح من 5% حتى 30%؛ إعفاء شخصي 9,000؛ سقف مجموع الإعفاءات 23,000. النفقات الموثقة: 1,000 للمكلف و1,000 للزوج/ة و1,000 لكل ابن حتى 3,000.</p>
       </div>
     </div>
 
@@ -255,15 +254,14 @@ function loan(){
 const BR=[[5000,.05],[5000,.10],[5000,.15],[5000,.20],[980000,.25],[Infinity,.30]];
 function tax(){
   const monthly=$('tPer').value==='m', inc=+$('tInc').value||0, yearly=monthly?inc*12:inc;
-  const ss=$('tSS').checked?Math.min(yearly,3733*12)*0.075:0;
   const ex=Math.min(23000,9000+($('tDep').checked?9000:0)+Math.min(5000,Math.max(0,+$('tExp').value||0)));
-  let taxable=Math.max(0,yearly-ss-ex), rest=taxable, t=0;
+  let taxable=Math.max(0,yearly-ex), rest=taxable, t=0;
   for(const [w,rt] of BR){const p=Math.min(rest,w);t+=p*rt;rest-=p;if(rest<=0)break}
   const nc=taxable>200000?(taxable-200000)*0.01:0, all=t+nc, e=isEn();
-  $('taxRes').innerHTML=box(e?'Annual tax':'الضريبة السنوية',fmt(all),1)+box(e?'Monthly tax':'الضريبة الشهرية',fmt(all/12))+box(e?'Taxable income':'الدخل الخاضع',fmt(taxable))+box(e?'Effective rate':'النسبة الفعلية',(yearly?(all/yearly*100):0).toFixed(2)+'%')+(ss?box(e?'Social security / yr':'الضمان سنوياً',fmt(ss)):'');
+  $('taxRes').innerHTML=box(e?'Annual tax':'الضريبة السنوية',fmt(all),1)+box(e?'Monthly tax':'الضريبة الشهرية',fmt(all/12))+box(e?'Taxable income':'الدخل الخاضع',fmt(taxable))+box(e?'Effective rate':'النسبة الفعلية',(yearly?(all/yearly*100):0).toFixed(2)+'%');
 }
 ['lAmt','lRate','lMon','lType'].forEach(k=>$(k).addEventListener('input',loan));
-['tInc','tPer','tExp','tDep','tSS'].forEach(k=>$(k).addEventListener('input',tax));
+['tInc','tPer','tExp','tDep'].forEach(k=>$(k).addEventListener('input',tax));
 const both=()=>{loan();tax()};both();
 new MutationObserver(both).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
