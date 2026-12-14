@@ -39,7 +39,7 @@ nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
       <a href="#services" data-en="Services">الخدمات</a>
       <a href="#tools" data-en="Free tools">أدوات مجانية</a>
       <a href="#about" data-en="About">نبذة</a>
-      <a href="#consult" data-en="Consultation">استشارة</a>
+      <a href="#consult" data-en="Free consultation">استشارة مجانية</a>
       <a href="#contact" data-en="Contact">تواصل</a>
       <button class="lang" id="lang" type="button">English</button>
     </nav>
@@ -322,7 +322,7 @@ new MutationObserver(both).observe(document.documentElement,{attributes:true,att
 <section class="band consult" id="consult" style="padding-top:24px">
   <div class="wrap box">
     <div>
-      <h2 data-en="Request a consultation">اطلب استشارة</h2>
+      <h2 data-en="Request a free consultation">اطلب استشارة مجانية</h2>
       <div class="rule" style="margin:10px 0 20px"></div>
       <p class="lead" data-en="Tell me briefly what you need. Your request opens in WhatsApp or your email app, ready to send.">اكتب طلبك باختصار، وبيفتح جاهز للإرسال على واتساب أو بالبريد الإلكتروني.</p>
     </div>
@@ -386,10 +386,10 @@ function msg(){
   const n=$('cName').value.trim(), p=$('cPhone').value.trim(), m=$('cMsg').value.trim(), t=$('cType').selectedOptions[0].textContent;
   if(!n||!m){$('cErr').textContent=isEn()?'Please add your name and message.':'يرجى كتابة الاسم والرسالة.';return null}
   $('cErr').textContent='';
-  return (isEn()?`Consultation request\nName: ${n}\nPhone: ${p}\nSubject: ${t}\n\n${m}`:`طلب استشارة\nالاسم: ${n}\nالهاتف: ${p}\nالموضوع: ${t}\n\n${m}`);
+  return (isEn()?`Free consultation request\nName: ${n}\nPhone: ${p}\nSubject: ${t}\n\n${m}`:`طلب استشارة مجانية\nالاسم: ${n}\nالهاتف: ${p}\nالموضوع: ${t}\n\n${m}`);
 }
 $('cWa').addEventListener('click',()=>{const m=msg(); if(m)window.open('https://wa.me/962790700834?text='+encodeURIComponent(m),'_blank','noopener')});
-$('cMail').addEventListener('click',()=>{const m=msg(); if(m)location.href='mailto:info@abuodeh-jo.com?subject='+encodeURIComponent((isEn()?'Consultation request – ':'طلب استشارة – ')+$('cType').selectedOptions[0].textContent)+'&body='+encodeURIComponent(m)});
+$('cMail').addEventListener('click',()=>{const m=msg(); if(m)location.href='mailto:info@abuodeh-jo.com?subject='+encodeURIComponent((isEn()?'Free consultation request – ':'طلب استشارة مجانية – ')+$('cType').selectedOptions[0].textContent)+'&body='+encodeURIComponent(m)});
 }
 </script>
 
