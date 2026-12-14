@@ -126,14 +126,12 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:16px}
     <h2 data-en="Free services">خدمات مجانية</h2>
     <p data-en="Calculators, forms and official links in one click.">حاسبات ونماذج وروابط رسمية بضغطة وحدة.</p>
     <div class="g">
-      <a href="#taxCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-en="Income tax calculator">حاسبة ضريبة الدخل</span></a>
       <a href="#loanCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span data-en="Loan calculator">حاسبة القروض</span></a>
-      <a href="#eosCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg><span data-en="End-of-service gratuity">مكافأة نهاية الخدمة</span></a>
-      <a href="#sscCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span data-en="Social security">اشتراكات الضمان</span></a>
-      <a href="#calList"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-en="Deadlines calendar">تقويم المواعيد</span></a>
-      <a href="#forms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span data-en="Tax forms">النماذج الضريبية</span></a>
+      <a href="#taxCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-en="Income tax calculator">حاسبة ضريبة الدخل</span></a>
+      <a href="#sscCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span data-en="Social security calculator">حاسبة الضمان</span></a>
+      <a href="#consult"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/></svg><span data-en="Free consultations">استشارات مجانية</span></a>
+      <a href="#forms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span data-en="Most-requested tax forms">النماذج الضريبية الأكثر طلباً</span></a>
       <a href="#portals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-en="Official portals">روابط رسمية</span></a>
-      <a href="#consult"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/></svg><span data-en="Request a consultation">اطلب استشارة</span></a>
     </div>
   </div></div>
 </section>
@@ -150,7 +148,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:16px}
 <section class="band" id="services">
   <div class="wrap">
     <h2 data-en="Services">الخدمات</h2>
-    <p class="lead" data-en="Specialised accounting and tax work for courts, companies and individuals.">خدمات محاسبية وضريبية متخصصة للمحاكم والشركات والأفراد.</p>
+    <p class="lead" data-en="Specialised accounting, tax and advisory services for companies and individuals.">خدمات محاسبية وضريبية واستشارية متخصصة للشركات والأفراد.</p>
     <div class="grid" id="svcs"></div>
   </div>
 </section>
@@ -241,6 +239,18 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:16px}
         <div class="res" id="taxRes"></div>
         <p class="note" data-en="Indicative. Brackets 5%–30%; personal exemption 9,000; total exemptions capped at 23,000. Documented expenses: 1,000 each for taxpayer and spouse, 1,000 per child up to 3,000.">النتيجة تقديرية. الشرائح من 5% حتى 30%؛ إعفاء شخصي 9,000؛ سقف مجموع الإعفاءات 23,000. النفقات الموثقة: 1,000 للمكلف و1,000 للزوج/ة و1,000 لكل ابن حتى 3,000.</p>
       </div>
+
+      <div class="calc" id="sscCalc">
+        <h3 data-en="Social security contributions">حاسبة اشتراكات الضمان الاجتماعي</h3>
+        <p class="sub" data-en="Employee 7.5% + employer 14.25% = 21.75% (2026).">حصة العامل 7.5% + صاحب العمل 14.25% = 21.75% (2026).</p>
+        <div class="fields">
+          <div class="f"><label for="sWage" data-en="Monthly wage (JOD)">الأجر الشهري (دينار)</label><input id="sWage" type="number" inputmode="decimal" min="0" value="800"></div>
+          <div class="f"><label for="sN" data-en="Number of employees">عدد الموظفين بنفس الأجر</label><input id="sN" type="number" inputmode="numeric" min="1" value="1"></div>
+          <div class="f"><label class="chk"><input id="sHz" type="checkbox"><span data-en="Hazardous occupation (+1% employer)">مهنة خطرة (+1% على صاحب العمل)</span></label></div>
+        </div>
+        <div class="res" id="sscRes"></div>
+        <p class="note" data-en="Contributions are calculated on wages up to the 2026 ceiling of 3,733 JOD per month.">تُحتسب الاشتراكات على الأجر حتى السقف الأعلى لعام 2026 وهو 3,733 دينار شهرياً.</p>
+      </div>
     </div>
 
     <h3 class="subh" data-en="Official portals">روابط رسمية</h3>
@@ -251,7 +261,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:16px}
       <a class="lk" href="https://www.istd.gov.jo/Default/Ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b data-en="ISTD website">موقع دائرة ضريبة الدخل والمبيعات</b><small data-en="News, laws and instructions">الأخبار والتشريعات والتعليمات</small></span></a>
     </div>
 
-    <h3 class="subh" data-en="Common tax forms">النماذج الضريبية الأكثر استخداماً</h3>
+    <h3 class="subh" data-en="Most-requested tax forms">النماذج الضريبية الأكثر طلباً</h3>
     <ul class="forms" id="forms">
       <li><a href="https://www.istd.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9_%D9%85%D8%AC%D9%85%D9%88%D8%B9_%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8_%D9%88%D8%A7%D9%84%D8%A7%D8%AC%D9%88%D8%B1_%D8%A7%D9%84%D9%85%D9%82%D8%AA%D8%B7%D8%B9%D8%A9.pdf" target="_blank" rel="noopener"><span class="t" data-en="Certificate of total salaries and wages withheld">شهادة مجموع الرواتب والأجور المقتطعة</span><span class="k">PDF ↗</span></a></li>
       <li><a href="https://istd.gov.jo/EBV4.0/Root_Storage/AR/Law_Draft/13-_%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D8%A5%D9%86%D8%A7%D8%A8%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D9%85%D8%AB%D9%8A%D9%84_%D9%88%D8%A7%D9%84%D8%AA%D9%81%D9%88%D9%8A%D8%B6_%D9%84%D8%AF%D9%89_%D8%AF%D8%A7%D8%A6%D8%B1%D8%A9_%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9_%D8%A7%D9%84%D8%AF%D8%AE%D9%84_%D9%88%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA.pdf" target="_blank" rel="noopener"><span class="t" data-en="Instructions on representation and authorisation before ISTD">تعليمات الإنابة والتمثيل والتفويض لدى الدائرة</span><span class="k">PDF ↗</span></a></li>
@@ -309,46 +319,6 @@ new MutationObserver(both).observe(document.documentElement,{attributes:true,att
 .wa-fab svg{width:26px;height:26px}
 .wa-fab:hover{transform:translateY(-2px)}
 </style>
-<section class="band tools" id="tools2" style="padding-top:0">
-  <div class="wrap">
-    <div class="calcs">
-      <div class="calc" id="eosCalc">
-        <h3 data-en="End-of-service gratuity">حاسبة مكافأة نهاية الخدمة</h3>
-        <p class="sub" data-en="Jordanian Labour Law, Article 32.">وفق المادة (32) من قانون العمل الأردني.</p>
-        <div class="fields">
-          <div class="f"><label for="eFrom" data-en="Start date">تاريخ بداية العمل</label><input id="eFrom" type="date" value="2020-01-01"></div>
-          <div class="f"><label for="eTo" data-en="End date">تاريخ انتهاء العمل</label><input id="eTo" type="date"></div>
-          <div class="f"><label for="eWage" data-en="Last monthly wage (JOD)">آخر أجر شهري (دينار)</label><input id="eWage" type="number" inputmode="decimal" min="0" value="600"></div>
-          <div class="f"><label class="chk"><input id="eSS" type="checkbox"><span data-en="Covered by social security">مشمول بالضمان الاجتماعي</span></label></div>
-        </div>
-        <div class="res" id="eosRes"></div>
-        <p class="note" data-en="One month's wage per year of actual service, pro-rata for part years, for workers NOT covered by social security. Covered workers receive their rights from the SSC instead.">أجر شهر عن كل سنة خدمة فعلية، وكسور السنة بنسبتها، للعامل غير المشمول بالضمان. العامل المشمول يحصل على حقوقه من مؤسسة الضمان بدلاً من المكافأة.</p>
-      </div>
-
-      <div class="calc" id="sscCalc">
-        <h3 data-en="Social security contributions">حاسبة اشتراكات الضمان الاجتماعي</h3>
-        <p class="sub" data-en="Employee 7.5% + employer 14.25% = 21.75% (2026).">حصة العامل 7.5% + صاحب العمل 14.25% = 21.75% (2026).</p>
-        <div class="fields">
-          <div class="f"><label for="sWage" data-en="Monthly wage (JOD)">الأجر الشهري (دينار)</label><input id="sWage" type="number" inputmode="decimal" min="0" value="800"></div>
-          <div class="f"><label for="sN" data-en="Number of employees">عدد الموظفين بنفس الأجر</label><input id="sN" type="number" inputmode="numeric" min="1" value="1"></div>
-          <div class="f"><label class="chk"><input id="sHz" type="checkbox"><span data-en="Hazardous occupation (+1% employer)">مهنة خطرة (+1% على صاحب العمل)</span></label></div>
-        </div>
-        <div class="res" id="sscRes"></div>
-        <p class="note" data-en="Contributions are calculated on wages up to the 2026 ceiling of 3,733 JOD per month.">تُحتسب الاشتراكات على الأجر حتى السقف الأعلى لعام 2026 وهو 3,733 دينار شهرياً.</p>
-      </div>
-    </div>
-
-    <h3 class="subh" data-en="Tax &amp; social security calendar">تقويم المواعيد الضريبية والضمان</h3>
-    <ul class="cal" id="calList">
-      <li><span class="when" data-en="Monthly · by the 15th">شهرياً · حتى يوم 15</span><b data-en="Social security contributions">توريد اشتراكات الضمان الاجتماعي</b><small data-en="For the previous month's wages.">عن رواتب الشهر السابق.</small><div class="next" data-k="ssc"></div></li>
-      <li><span class="when" data-en="Monthly · within 30 days">شهرياً · خلال 30 يوماً</span><b data-en="Salary tax withholdings">توريد اقتطاعات ضريبة الرواتب والأجور</b><small data-en="After the end of each month.">بعد نهاية كل شهر.</small><div class="next" data-k="wht"></div></li>
-      <li><span class="when" data-en="Every two months · within 30 days">كل شهرين · خلال 30 يوماً</span><b data-en="General sales tax return">إقرار الضريبة العامة على المبيعات</b><small data-en="After the end of each two-month period.">بعد نهاية كل فترة ضريبية (شهرين).</small><div class="next" data-k="gst"></div></li>
-      <li><span class="when" data-en="Yearly · 30 April">سنوياً · 30 نيسان</span><b data-en="Annual income tax return">إقرار ضريبة الدخل السنوي</b><small data-en="Late filing: 100–500 JOD; late payment: 0.4% of tax per week.">غرامة عدم التقديم 100–500 دينار، وتأخير الدفع 4 بالألف أسبوعياً.</small><div class="next" data-k="pit"></div></li>
-    </ul>
-    <p class="note" data-en="General guide; if a deadline falls on a holiday, check the official announcement.">دليل عام؛ إذا صادف الموعد عطلة رسمية فراجع إعلان الجهة الرسمية.</p>
-  </div>
-</section>
-
 <section class="band consult" id="consult" style="padding-top:24px">
   <div class="wrap box">
     <div>
@@ -386,7 +356,7 @@ const $=id=>document.getElementById(id);
 const isEn=()=>document.documentElement.lang==='en';
 const fmt=n=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const box=(l,v,main)=>`<div class="${main?'main':''}"><small>${l}</small><b>${v}</b></div>`;
-const today=new Date(); $('eTo').value=today.toISOString().slice(0,10);
+const today=new Date();
 function eos(){
   const pd=v=>{const q=(v||'').split('-').map(Number);return q.length===3?new Date(q[0],q[1]-1,q[2]):new Date(NaN)}; const a=pd($('eFrom').value), b=pd($('eTo').value), w=+$('eWage').value||0, e=isEn();
   let yrs=0; if(!(isNaN(a)||isNaN(b)||b<=a)){let k=0;while(new Date(a.getFullYear()+k+1,a.getMonth(),a.getDate())<=b)k++;const s=new Date(a.getFullYear()+k,a.getMonth(),a.getDate());yrs=k+(b-s)/86400000/365}
@@ -409,9 +379,8 @@ function cal(){
   const map={ssc:s,wht:w,gst:g,pit:p}, lbl=e?'Next: ':'الموعد القادم: ';
   document.querySelectorAll('#calList .next').forEach(el=>{el.innerHTML=lbl+'<span>'+f(map[el.dataset.k])+'</span>'});
 }
-['eFrom','eTo','eWage','eSS'].forEach(k=>$(k).addEventListener('input',eos));
 ['sWage','sN','sHz'].forEach(k=>$(k).addEventListener('input',ssc));
-const all=()=>{eos();ssc();cal()};all();
+const all=()=>{ssc()};all();
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function msg(){
   const n=$('cName').value.trim(), p=$('cPhone').value.trim(), m=$('cMsg').value.trim(), t=$('cType').selectedOptions[0].textContent;
@@ -455,18 +424,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const ic={
- court:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>',
- shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
  tax:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
  books:'<path d="M4 4h6v16H4zM10 4h4v16h-4zM14 5l4-1 3 15-4 1z"/>',
- plane:'<path d="M2 16l20-6-3-3-7 3-5-5-2 1 3 6-4 2-2-1-1 1z"/>'
+ court:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>',
+ bldg:'<path d="M4 21V5l8-2v18M12 8l8 2v11M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+ sys:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9l2 2-2 2M11 13h4"/>',
+ ssc:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14c2 .8 3 2.8 3 6"/>',
+ labor:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>',
+ fund:'<path d="M12 20V10M7 20v-6M17 20v-4M4 20h16"/><path d="M12 6l3-3M12 6L9 3"/>',
+ pay:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+ plane:'<path d="M2 16l20-6-3-3-7 3-5-5-2 1 3 6-4 2-2-1-1 1z"/>',
+ plan:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'
 };
 const svcs=[
- ['court','الخبرة المحاسبية أمام المحاكم','Court accounting expertise','إعداد تقارير الخبرة المحاسبية في الدعاوى المالية والتجارية والتنفيذية، والرد على الاعتراضات.','Accounting expert reports in financial, commercial and enforcement cases, and replies to objections.'],
- ['shield','وكالة الإعسار','Insolvency','وكيل إعسار مرخّص لإدارة إجراءات الإعسار وفق قانون الإعسار الأردني.','Licensed insolvency agent handling insolvency proceedings under Jordanian law.'],
- ['tax','الاستشارات الضريبية','Tax advisory','استشارات ضريبة الدخل والمبيعات وتنظيم الإقرارات والملفات الضريبية.','Income and sales tax advice, returns and tax files.'],
- ['books','المحاسبة والقوائم المالية','Accounting & statements','متابعة الحسابات، التسويات البنكية، كشوف العملاء والوكلاء، وإعداد القوائم المالية.','Bookkeeping, bank and account reconciliations, and financial statements.'],
- ['plane','استشارات قطاع السياحة والسفر','Tourism & travel sector','خبرة فنية ومحاسبية لشركات السياحة والسفر، ودراسات الجدوى للمكاتب الجديدة.','Technical and accounting expertise for travel companies, and feasibility studies for new offices.']
+ ['tax','استشارات ضريبية لجميع أنواع الشركات','Tax advisory for all types of companies','ضريبة الدخل والمبيعات، الإقرارات الضريبية، والاعتراضات.','Income and sales tax, tax returns and objections.'],
+ ['shield','استشارات متعلقة بالإعسار','Insolvency advisory','وكيل إعسار مرخّص؛ إجراءات الإعسار وفق قانون الإعسار الأردني.','Licensed insolvency agent; proceedings under Jordanian insolvency law.'],
+ ['books','استشارات محاسبية لجميع أنواع الشركات','Accounting advisory for all types of companies','تنظيم الحسابات، التسويات البنكية، كشوف العملاء، والقوائم المالية.','Bookkeeping, bank reconciliations, client statements and financial statements.'],
+ ['court','الخبرة المحاسبية أمام المحاكم','Court accounting expertise','خبير معتمد لدى المحاكم الأردنية؛ تقارير الخبرة والرد على الاعتراضات.','Accredited expert before the Jordanian courts; expert reports and replies to objections.'],
+ ['bldg','معاملات دائرة مراقبة الشركات','Companies Control Department transactions','تأسيس الشركات، التعديلات، ومحاضر اجتماعات الهيئات العامة والشركاء.','Company formation, amendments and minutes of meetings.'],
+ ['sys','الأنظمة المحاسبية ونظام الفوترة الوطني','Accounting systems & national e-invoicing','اختيار النظام المحاسبي المناسب، والربط مع نظام الفوترة الوطني.','Choosing the right accounting system and linking to JoFotara.'],
+ ['ssc','استشارات متعلقة بالضمان الاجتماعي','Social security advisory','الشمول بالضمان، الاشتراكات، والتسويات مع المؤسسة.','Coverage, contributions and settlements with the SSC.'],
+ ['labor','استشارات متعلقة بقانون العمل','Labour law advisory','عقود العمل، مستحقات العاملين، ونهاية الخدمة.','Employment contracts, employee entitlements and end of service.'],
+ ['fund','استشارات متعلقة بصندوق التشغيل الوطني','National Employment Fund advisory','استشارات حول صندوق التشغيل الوطني وبرامجه.','Advice on the National Employment Fund and its programmes.'],
+ ['pay','استشارات الدفع الإلكتروني','E-payment advisory','المحافظ الإلكترونية، البطاقات، إي فواتيركم، وكليك.','E-wallets, cards, eFAWATEERcom and CliQ.'],
+ ['plane','استشارات القطاع السياحي','Tourism sector advisory','خبرة فنية ومحاسبية لشركات السياحة والسفر.','Technical and accounting expertise for travel companies.'],
+ ['plan','دراسات الجدوى والموازنات التخطيطية','Feasibility studies & budgets','دراسات الجدوى للمشاريع الجديدة، والموازنات التقديرية.','Feasibility studies for new projects and planning budgets.']
 ];
 const creds=[
  ['وكيل إعسار مرخّص','Licensed Insolvency Agent'],
